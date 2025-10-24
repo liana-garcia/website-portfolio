@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portfolio</title>
+
+    <!-- Simple SVG favicon (purple circle) -->
+    <link rel="icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23804ee0"/></svg>'>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#fff;
+            --purple:#6f2bd1;
+            --purple-2:#804ee0;
+            --accent-pink:#ff77c2;
+            --accent-yellow:#ffd166;
+            --muted:#6b6b76;
+            --card-shadow: 0 6px 30px rgba(111,43,209,0.12);
+            --glass: rgba(255,255,255,0.6);
+            --radius:12px;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+            background:linear-gradient(180deg,#fbfbfe 0%, #fff 100%);
+            color:#111;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            padding:28px;
+        }
+
+        /* Layout */
+        .container{
+            max-width:1100px;
+            margin:0 auto;
+            display:grid;
+            grid-template-columns: 260px 1fr;
+            gap:28px;
+            align-items:start;
+        }
+
+        /* Sidebar / Tabs */
+        .sidebar{
+            position:sticky;
+            top:28px;
+            background:var(--glass);
+            padding:18px;
+            border-radius:var(--radius);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(6px);
+            display:flex;
+            flex-direction:column;
+            gap:12px;
+        }
+        .brand{
+            display:flex;
+            gap:12px;
+            align-items:center;
+        }
+        .brand .logo{
+            width:44px;height:44px;border-radius:10px;
+            background:linear-gradient(135deg,var(--purple),var(--purple-2));
+            box-shadow: 0 8px 22px rgba(128,78,224,0.18);
+            display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;
+        }
+        .brand h1{font-size:15px;margin:0}
+        .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+        nav{margin-top:6px; display:flex;flex-direction:column; gap:8px}
+        .tab{
+            display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;
+            background:transparent;border:0;cursor:pointer;text-align:left;font-weight:600;color:#2a2a2a;
+        }
+        .tab .icon{width:18px;height:18px;flex:0 0 18px;opacity:0.95}
+        .tab:hover{background:linear-gradient(90deg, rgba(111,43,209,0.06), rgba(255,119,194,0.03))}
+        .tab.active{
+            background:linear-gradient(90deg, rgba(111,43,209,0.12), rgba(128,78,224,0.04));
+            color:var(--purple-2);
+            box-shadow: 0 6px 20px rgba(111,43,209,0.06);
+        }
+
+        /* Content area */
+        .content{
+            min-height:80vh;
+        }
+        .card{
+            background:#fff;border-radius:14px;padding:20px;box-shadow:var(--card-shadow);
+        }
+
+        /* Hero */
+        .hero{
+            position:relative;
+            overflow:hidden;
+            border-radius:14px;
+            display:grid;
+            grid-template-columns: 1fr 360px;
+            gap:18px;
+            align-items:center;
+        }
+        .hero-left{padding:26px}
+        .hero-left h2{margin:0;font-size:26px}
+        .hero-left p{color:var(--muted);margin-top:10px}
+        .hero-left .cta{
+            margin-top:18px;padding:10px 14px;border-radius:10px;border:0;
+            background:linear-gradient(90deg,var(--accent-yellow),var(--accent-pink));
+            color:#1a1a1a;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(255,119,194,0.12);
+        }
+
+        .hero-right{
+            position:relative;height:220px;border-radius:12px;overflow:hidden;
+            box-shadow: 0 18px 40px rgba(111,43,209,0.12);
+        }
+        .hero-right img{
+            width:100%;height:100%;object-fit:cover;display:block;
+            transform:scale(1.02);
+        }
+        /* Purple overlay across image */
+        .hero-right::after{
+            content:"";
+            position:absolute;inset:0;
+            background:linear-gradient(120deg, rgba(111,43,209,0.45), rgba(128,78,224,0.25) 45%, rgba(255,119,194,0.08) 80%);
+            mix-blend-mode:overlay;pointer-events:none;
+        }
+
+        /* Section common */
+        .section{margin-top:18px;display:grid;gap:14px}
+        .skills .skill{
+            display:flex;justify-content:space-between;align-items:center;margin-top:8px;
+        }
+        .progress{
+            height:10px;background:#f0eef7;border-radius:999px;overflow:hidden;margin-top:8px;
+        }
+        .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--accent-pink));border-radius:999px}
+
+        /* Timeline */
+        .timeline{display:flex;flex-direction:column;gap:12px}
+        .job{display:flex;gap:14px;align-items:flex-start}
+        .job .dot{width:10px;height:10px;border-radius:50%;background:var(--purple-2);flex:0 0 10px;margin-top:8px}
+
+        /* Gallery */
+        .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+        .thumb{height:140px;background:#eee;border-radius:10px;overflow:hidden;position:relative}
+        .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+        .thumb:hover img{transform:scale(1.05)}
+        .thumb .label{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,0.45);color:#fff;padding:6px 8px;border-radius:8px;font-size:12px}
+
+        /* responsive */
+        @media (max-width:900px){
+            .container{grid-template-columns:1fr; padding:0 8px}
+            .sidebar{position:relative;top:0;flex-direction:row;padding:12px;overflow:auto;border-radius:12px}
+            nav{flex-direction:row}
+            .hero{grid-template-columns:1fr;grid-auto-rows:auto}
+            .hero-right{height:180px}
+            .gallery{grid-template-columns:repeat(2,1fr)}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo"><img src="IMG_3943.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1);"></div>
+                <div>
+                    <h1>Liana Henriques-Garcia</h1>
+                    <p>Graduate full stack developer</p>
+                </div>
+            </div>
+
+            <nav role="tablist" aria-label="Sections">
+                <button class="tab active" data-target="home" role="tab" aria-selected="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M3 11.5L12 4l9 7.5" stroke="%236f2bd1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 21V11h14v10" stroke="%236f2bd1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Home
+                </button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <!-- Home -->
+            <section id="home" class="card section" data-section>
+                <div class="hero">
+                    <div class="hero-left">
+                        <h2>Hey, I'm Liana and welcome to my digital world!</h2>
+                        <p style="text-align:justify"> Ambitious Computer Science undergraduate with hands-on experience in full-stack software development, gained through a year-long placement at EDF energy UK. Skilled in building scalable applications using React, python and AWS, with a strong understanding of agile engineering practices. I have demonstrated ability in delivering scalable solutions in a cross-functional team and a deep passion for creating technology as a tool to empower people and influence positive change.</p>
+                        <button class="cta" onclick="switchTo('work')">See my past projects</button>
+                    </div>
+
+                    <div class="hero-right" aria-hidden="true">
+                        <img class="icon" src="IMG_5440.JPG" alt="main" style="width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1);">
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:12px;margin-top:14px;align-items:center">
+            </section>
+
+            <!-- Skills -->
+            <section id="skills" class="card section" data-section hidden>
+                <h3 style="margin:0 0 8px 0">Skills</h3>
+
+                <ul style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+                    <li style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:#fff;border:1px solid #f6f3ff;min-width:0">
+                        <span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;margin-bottom:30px;background:var(--purple-2);box-shadow:0 6px 18px rgba(128,78,224,0.12);flex:0 0 12px"></span>
+                        <div style="min-width:0">
+                            <h3 style="display:block;font-weight:600">Languages</h3>
+                            <p style="color:var(--muted);font-size:13px">Python, JavaScript (React + Node.js), C# </p>
+                        </div>
+                    </li>
+
+                    <li style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:#fff;border:1px solid #f6f3ff">
+                        <span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;margin-bottom:30px;background:linear-gradient(90deg,var(--accent-pink),var(--purple-2));box-shadow:0 6px 18px rgba(255,119,194,0.12);flex:0 0 12px"></span>
+                        <div>
+                            <h3 style="display:block;font-weight:600">Frameworks & Tools</h3>
+                            <p style="color:var(--muted);font-size:13px">Flask, Express.js, Git, </p>
+                        </div>
+                    </li>
+
+                    <li style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:#fff;border:1px solid #f6f3ff">
+                        <span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;margin-bottom:45px;background:var(--accent-pink);box-shadow:0 6px 18px rgba(255,119,194,0.08);flex:0 0 12px"></span>
+                        <div>
+                            <h3 style="display:block;font-weight:600">Concepts</h3>
+                            <p style="color:var(--muted);font-size:13px">Object-Oriented Programming (OOP), Unit Testing, Agile development, Cloud</p>
+                        </div>
+                    </li>
+
+                    <li style="display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:#fff;border:1px solid #f6f3ff">
+                        <span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;margin-bottom:45px;background:var(--accent-yellow);box-shadow:0 6px 18px rgba(255,209,102,0.12);flex:0 0 12px"></span>
+                        <div>
+                            <h3 style="display:block;font-weight:600">Core strengths</h3>
+                            <p style="color:var(--muted);font-size:13px">Collaboration, customer service and attention to detail</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Education -->
+            <section id="education" class="card section" data-section hidden>
+                <h3 style="margin:0 0 12px 0">Education</h3>
+
+                <div style="display:grid;gap:12px">
+                    <div style="padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbf8ff);box-shadow:0 12px 30px rgba(128,78,224,0.04);">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <strong>Leeds Beckett University</strong>
+                                <div style="color:var(--muted);font-size:13px">Computer Science (BSc Hons) — 2022–2026</div>
+                            </div>
+                            <div style="font-weight:700;color:var(--purple-2)">Expected: 1st Class </div>
+                        </div>
+                    </div>
+                    <div style="padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbf8ff);box-shadow:0 12px 30px rgba(128,78,224,0.04);">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <strong>Leeds City College</strong>
+                                <div style="color:var(--muted);font-size:13px">Computing BTEC — 2020–2022</div>
+                            </div>
+                            <div style="font-weight:700;color:var(--purple-2)">D*D*D </div>
+                        </div>
+                    </div>
+                    <div style="padding:12px;border-radius:10px;background:#fff;border:1px solid #f1eef9">
+                        <div style="font-weight:700">Certifications</div>
+                        <div style="color:var(--muted);margin-top:6px">Microsoft professional foundational C#, Export Control awareness, Backend Engineering, Node.js Essential Training </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" class="card section" data-section hidden>
+                <h3 style="margin:0 0 12px 0">Work Experience</h3>
+                <div class="timeline">
+                    <div class="job">
+                        <div class="dot" aria-hidden></div>
+                        <div>
+                            <div style="display:flex;justify-content:space-between;gap:12px">
+                                <strong>Full-Stack Developer Placement - EDF Energy</strong>
+                                <div style="color:var(--muted);font-size: small;">Sept 2024 — Sept 2025</div>
+                            </div>
+                            <ul style="color:var(--muted);margin-top:10px;padding-left:18px;margin-bottom:0;font-size:13px;line-height:1.4">
+                                <li>Worked on the design and implementation of EDF’s research teams’ internal desk application system.</li>
+                                <li>Created and maintained the backend cross- functionality between internal services (Salome meshing modules), integration and automation.</li>
+                                <li>Built full-stack features with React and Python Flask to empower both internal UI tools as well as data workflows.</li>
+                                <li>Delivered on a £500k government funded digital innovation project improving application efficiency and resilience.</li>
+                                <li>Used agile methods, version control (Git), and test-driven best practices in a team effort.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="job">
+                        <div class="dot" aria-hidden></div>
+                        <div>
+                            <div style="display:flex;justify-content:space-between;gap:12px">
+                                <strong>Ambassador & Python Workshop Instructor - Bit by Bit NYC</strong>
+                                <div style="color:var(--muted); font-size: small;">Apr 2020 — Aug 2023</div>
+                            </div>
+                        <div>
+                            </div>
+                            <ul style="color:var(--muted);margin-top:10px;padding-left:18px;margin-bottom:0;font-size:13px;line-height:1.4">
+                                <li>Head Python software development workshops for 10-20 students, instilling competence and coding fluency.</li>
+                                <li>Advocated for inclusion in technology as well through event coordination, mentoring and social media campaigns.</li>
+                                <li>Attended international conferences promoting diversity in STEM as a representative for the organisation.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="job">
+                        <div class="dot" aria-hidden></div>
+                        <div>
+                            <div style="display:flex;justify-content:space-between;gap:12px">
+                                <div style="display:flex;flex-direction:column;align-items:flex-start">
+                                    <strong>Content Writer & Social Media Manager - Penda Trust</strong>
+                                </div>
+                                <div style="color:var(--muted);font-size: small;">Jun 2020 — Aug 2020</div>
+                            </div>
+                        <div>
+                        <div>
+                            </div>
+                            <ul style="color:var(--muted);margin-top:10px;padding-left:18px;margin-bottom:0;font-size:13px;line-height:1.4">
+                                <li>Wrote articles with high traction and exposure in website as well as internationally.</li>
+                                <li>Oversaw Twitter and digital outreach for 1,000+ following, increasing engagement metrics.</li>
+                                <li>Participated in meetings with travel photographers to coordinate content and campaigns.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sample Work -->
+            <section id="work" class="card section" data-section hidden>
+                <h3 style="margin:0 0 12px 0">Past Projects</h3>
+
+                <div class="gallery">
+                    <div class="thumb" tabindex="0" onclick="openModal(0)">
+                        <a href="https://github.com/liana-garcia/Password-generator" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                            <img src="istockphoto-808424876-612x612.jpg" alt="Project 1">
+                        </a>
+                        <div class="label">Password generator</div>
+                    </div>
+                    <div class="thumb" tabindex="0" onclick="openModal(0)">
+                        <a href="https://github.com/liana-garcia/tripInvite" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                            <img src="trip.png" alt="Project 1">
+                        </a>
+                        <div class="label">Trip Invitation</div>
+                    </div>
+                    <div class="thumb" tabindex="0" onclick="openModal(0)">
+                        <a href="https://github.com/liana-garcia/industry-projects-portfolio/blob/main/salome-mesh" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                            <img src="plate_geo-2.webp" alt="Project 1">
+                        </a>
+                        <div class="label">Salome mesh</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Simple tab navigation
+        const tabs = document.querySelectorAll('.tab');
+        const sections = document.querySelectorAll('[data-section]');
+
+        tabs.forEach(btn=>{
+            btn.addEventListener('click', ()=>{
+                setActive(btn.dataset.target);
+            });
+        });
+
+        function setActive(id){
+            tabs.forEach(t=>{
+                const active = t.dataset.target === id;
+                t.classList.toggle('active', active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            sections.forEach(s=>{
+                s.hidden = s.id !== id;
+            });
+            // scroll top of content when switching
+            document.querySelector('.content').scrollTo({top:0,behavior:'smooth'});
+        }
+
+        // Programmatic switch
+        function switchTo(target){ setActive(target); }
+
+        // Gallery modal
+        const images = [
+            {title:'Project One', src:'https://images.unsplash.com/photo-1527689368864-3a821dbccc34?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=5e0b7a1b9d1a6f3a0b6e1f3f7f8a9c1a'},
+            {title:'Design System', src:'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=3d0c9c4e6b6b4f9f1a2bcd3e5a6b7c8d'},
+            {title:'Data Viz', src:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=4f6b2a1b7e5e3c2d9b8a1c0e1f2a3b4c'}
+        ];
+
+        function openModal(i){
+            const modal = document.getElementById('modal');
+            const body = document.getElementById('modal-body');
+            body.innerHTML = '<img src="'+images[i].src+'" alt="'+images[i].title+'" style="width:100%;height:60vh;object-fit:cover;border-radius:8px">';
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(){
+            document.getElementById('modal').style.display = 'none';
+            document.getElementById('modal-body').innerHTML = '';
+            document.body.style.overflow = '';
+        }
+        // keyboard accessibility
+        document.addEventListener('keydown', e=>{
+            if(e.key === 'Escape') closeModal();
+        });
+
+        // Initialize: show home
+        setActive('home');
+    </script>
+</body>
+</html>
